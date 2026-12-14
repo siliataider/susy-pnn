@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14",
+  "root_version": "6.42.00",
+  "machine": "11th Gen Intel(R) Core(TM) i5-11500 @ 2.70GHz, 12 cores, 31 GB RAM",
+  "summary": "RDataLoader epochs 2.5\u20137.2\u00d7 faster than CSV and Parquet",
+  "speedup": {
+    "min": 2.5,
+    "max": 7.2
+  },
+  "table": {
+    "columns": [
+      "loader",
+      "epochs",
+      "epoch 1 [s]",
+      "mean epoch [s]",
+      "relative to RDataLoader"
+    ],
+    "rows": [
+      [
+        "pandas CSV + PyTorch DataLoader",
+        3,
+        16.37,
+        17.36,
+        2.53
+      ],
+      [
+        "Hugging Face Parquet + PyTorch DataLoader",
+        3,
+        48.88,
+        49.13,
+        7.16
+      ],
+      [
+        "RDataLoader",
+        3,
+        7.14,
+        6.87,
+        1.0
+      ]
+    ]
+  }
+}

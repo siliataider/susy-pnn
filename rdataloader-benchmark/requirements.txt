@@ -1,2 +1,10 @@
 root  # always the latest ROOT from PyPI, no version pin
-# TODO: the other dependencies
+numpy
+pandas
+pyarrow
+datasets
+scikit-learn
+torchmetrics
+# CPU build of PyTorch, enough for this small network
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch

@@ -123,7 +123,6 @@ name = args.name
 lr = args.lr
 wd = args.wd
 Type = args.type
-Type = 'parquet'
 
 imb = args.imb
 print(f"epoch = {args}")
@@ -145,7 +144,7 @@ SUSY_model = model
 mll_cut = 15
 
 # load dataset
-input_file = f"../data/SM_SUSY_{SUSY_model}_{lepton}_mll-{mll_cut}_{name}"
+input_file = f"../rdataloader-benchmark/data/SM_SUSY_{SUSY_model}_{lepton}_mll-{mll_cut}_{name}"
 df = ROOT.RDataFrame("CollectionTree", f"{input_file}.root")
 
 # training configuration
@@ -168,7 +167,7 @@ SM_size = df.Filter('Label == 0').Count().GetValue()
 SUSY_size = df.Filter('Label == 1').Count().GetValue()
 
 dsid_dfs = []
-for file in [f for f in pathlib.Path("../data/dsid_files").iterdir() if f.is_file()]:
+for file in [f for f in pathlib.Path("../rdataloader-benchmark/data/dsid_files").iterdir() if f.is_file()]:
     dsid_dfs.append(ROOT.RDataFrame("CollectionTree", str(file)))
 
 print("size of dsid_dfs ", len(dsid_dfs))
@@ -245,7 +244,7 @@ elif Type == "root":
     #                                                                             drop_remainder = True,
     #                                                                             set_seed = 0)
     dl = ROOT.Experimental.ML.RDataLoader(dsid_dfs,
-                                            Batch_size,
+                                            batch_size = Batch_size,
                                             batches_in_memory = batches_in_memory,
                                             columns = training_features,
                                             target = training_label,
