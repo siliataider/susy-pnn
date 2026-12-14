@@ -1,0 +1,6 @@
+/data/
+/results/
+/PNN_models/
+/plots/
+__pycache__/
+.venv/
