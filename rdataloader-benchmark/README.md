@@ -60,16 +60,16 @@ pip install -r rdataloader-benchmark/requirements.txt
 
 ## Results
 
-Run on 2026-12-14 with ROOT 6.42.00 (`pip install root`), Python 3.13, CPU only, 11th Gen Intel Core
+Run on 2026-12-17 with ROOT 6.42.02 (`pip install root`), Python 3.13, CPU only, 11th Gen Intel Core
 i5-11500 (12 cores, 31 GB RAM), 3 epochs per loader:
 
 | Loader | Epoch 1 [s] | Mean epoch [s] | Relative to RDataLoader |
 |---|---|---|---|
-| pandas CSV + PyTorch DataLoader | 16.37 | 17.36 | 2.5× slower |
-| Hugging Face Parquet + PyTorch DataLoader | 48.88 | 49.13 | 7.2× slower |
-| RDataLoader | 7.14 | 6.87 | 1× |
+| pandas CSV + PyTorch DataLoader | 13.89 | 14.27 | 2.5× slower |
+| Hugging Face Parquet + PyTorch DataLoader | 46.66 | 45.45 | 8.0× slower |
+| RDataLoader | 6.18 | 5.71 | 1× |
 
-Epochs with RDataLoader are 2.5× faster than with CSV and 7.2× faster than with Parquet.
+Epochs with RDataLoader are 2.5× faster than with CSV and 8.0× faster than with Parquet.
 
 `import ROOT` with the pip wheel prints a warning that the distribution is in alpha stage, and
 `ERROR in cling::CIFactory::createCI(): cannot extract standard library include paths!`. Neither affects
